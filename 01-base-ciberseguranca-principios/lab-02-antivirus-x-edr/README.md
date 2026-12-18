@@ -70,6 +70,33 @@ O EDR **não impede o início** da execução, mas detecta o comportamento anôm
 | 2 | Antivírus (hash conhecido) | 10/10 intactos, execução bloqueada |
 | 3 | Antivírus (hash alterado) | 0/10 intactos, evasão |
 | 4 | Antivírus + EDR | 6/10 intactos, processo encerrado |
+| Extra | Antivírus + EDR (backup legítimo) | 6/10 intactos, falso positivo |
+
+## Desafio extra: compactação noturna (falso positivo)
+
+Restaurei os arquivos, deixei **antivírus + EDR ligados** e rodei o `backup-noturno.py`, um programa **legítimo** da loja que compacta os arquivos (`.gz`) para economizar espaço.
+
+```
+ANTIVÍRUS · Impressão digital 614c074fcb21... não está na base de assinaturas. Programa liberado.
+ALERTA EDR-01 · Alteração em massa de arquivos: o processo 1793 (backup-noturno.py)
+alterou 4 arquivos em 1.6 s. Processo encerrado. 6 arquivos da loja continuam intactos.
+```
+
+![Desafio: falso positivo do EDR](./img/05-desafio-falso-positivo.png)
+
+**1. O antivírus deixou rodar? Por quê?**
+Sim. O `backup-noturno.py` é um programa legítimo, então o hash dele nunca esteve na base, que só guarda malware conhecido. Aqui o antivírus acertou.
+
+**2. O que o EDR fez e por que não diferenciou do ransomware?**
+Deixou compactar 4 arquivos, disparou o EDR-01 e encerrou o processo. A regra mede **quantidade e velocidade** de alterações, não a **intenção**. Vistos de fora, compactar e criptografar fazem o mesmo: abrem o arquivo, reescrevem e trocam a extensão. Resultado: **falso positivo**.
+
+**3. Na vida real, quem decide se é ataque ou rotina?**
+O **analista de SOC** (normalmente o N1, na triagem). Ele olha o contexto: qual processo, se roda todo dia nesse horário, de quem é a máquina. Se for rotina, fecha o alerta como falso positivo.
+
+**4. Como deixar o backup rodar sem abrir brecha?**
+Criar uma **exceção estreita** no EDR, como um crachá só para o backup: liberar **aquele programa** (pelo hash), rodando **daquela pasta**, **no horário da noite**. Nunca desligar a regra inteira, senão o ransomware passa junto. Se um ransomware usar o mesmo nome, o hash não bate e ele continua bloqueado.
+
+> 💡 Falso positivo é parte do dia a dia do SOC: uma regra boa demais para pegar ataques também pega rotinas legítimas, e ajustar isso (tuning) é trabalho do time.
 
 ## O que aprendi
 
@@ -78,6 +105,7 @@ O EDR **não impede o início** da execução, mas detecta o comportamento anôm
 - O antivírus age **antes** de rodar; o EDR age **enquanto** roda, então pode haver um estrago inicial.
 - As duas proteções **se complementam**: o antivírus é rápido e preciso com o que já é conhecido, e o EDR pega o novo e o modificado.
 - Antivírus modernos (como o Microsoft Defender) também analisam comportamento. Este lab simula um antivírus **clássico**.
+- **Falso positivo**: o EDR também barra programas legítimos que se comportam como ataque; quem decide é o analista.
 - ⚠️ **Credencial válida não dispara nenhum dos dois:** um atacante que entra com usuário e senha legítimos não gera arquivo malicioso nem comportamento "estranho".
 
 ## Ligação com SOC
