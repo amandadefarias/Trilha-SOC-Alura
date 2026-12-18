@@ -8,6 +8,8 @@ Primeiro curso da Base da trilha SOC (Alura).
 - **Além da tríade**: autenticidade, não-repúdio e privacidade
 - **Incidentes** costumam afetar mais de uma propriedade ao mesmo tempo
 - **Obscuridade**: esconder não é proteger
+- **Antivírus × EDR**: assinatura (o que o arquivo é) × comportamento (o que o programa faz)
 
 ## Laboratórios
 - [Lab 01 – OWASP Juice Shop: encontrando o Score Board](./lab-01-juice-shop-score-board/)
+- [Lab 02 – Antivírus × EDR: assinatura × comportamento](./lab-02-antivirus-x-edr/)

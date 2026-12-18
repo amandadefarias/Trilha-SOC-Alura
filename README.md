@@ -23,3 +23,4 @@ Amanda, estudante da 42 Porto, em transição para cibersegurança (foco em SOC 
 | # | Laboratório | Curso | Tema |
 |---|---|---|---|
 | 01 | [Juice Shop – Score Board](./01-base-ciberseguranca-principios/lab-01-juice-shop-score-board/) | Base 01 | Segurança por obscuridade |
+| 02 | [Antivírus × EDR](./01-base-ciberseguranca-principios/lab-02-antivirus-x-edr/) | Base 01 | Assinatura × comportamento (ransomware simulado) |
